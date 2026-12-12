@@ -1,4 +1,8 @@
 'use strict';
+const isChinese = document.documentElement.lang.startsWith('zh');
+const locale = isChinese ? 'zh-CN' : 'en-US';
+const assetBase = document.body.dataset.assetBase;
+const messages = isChinese ? {seeFrame:'见画面',copied:'BibTeX 已复制。',select:'请选中上方引用文本进行复制。'} : {seeFrame:'See frame',copied:'BibTeX copied to clipboard.',select:'Please select the citation text above to copy it.'};
 const video = document.getElementById('rotation-video');
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   video.autoplay = false;
@@ -25,22 +29,22 @@ let frameRequest = 0;
 let frameCache = new Map();
 async function loadMetrics() {
   try {
-    const response = await fetch('static/media/rotation_metrics.json');
+    const response = await fetch(`${assetBase}media/rotation_metrics.json`);
     if (!response.ok) throw new Error('Metrics unavailable');
     metrics = await response.json();
     updateStats(Number(slider.value));
   } catch (_) {
-    document.getElementById('frame-inliers').textContent = 'See frame';
-    document.getElementById('frame-samples').textContent = 'See frame';
+    document.getElementById('frame-inliers').textContent = messages.seeFrame;
+    document.getElementById('frame-samples').textContent = messages.seeFrame;
   }
 }
 function updateStats(angle) {
   const stat = metrics.find(row => row.angle === angle);
   if (!stat) return;
-  document.getElementById('frame-inliers').textContent = stat.inliers.toLocaleString('en-US');
-  document.getElementById('frame-samples').textContent = stat.valid_samples.toLocaleString('en-US');
+  document.getElementById('frame-inliers').textContent = stat.inliers.toLocaleString(locale);
+  document.getElementById('frame-samples').textContent = stat.valid_samples.toLocaleString(locale);
 }
-function frameUrl(angle) { return `static/media/rotation_${String(angle).padStart(3, '0')}.webp`; }
+function frameUrl(angle) { return `${assetBase}media/rotation_${String(angle).padStart(3, '0')}.webp`; }
 function preloadAngle(angle) {
   if (angle < 0 || angle > 350 || frameCache.has(angle)) return frameCache.get(angle);
   const img = new Image();
@@ -55,9 +59,9 @@ async function showAngle() {
   try { await img.decode(); } catch (_) { return; }
   if (request !== frameRequest) return;
   angleFrame.src = img.src;
-  angleFrame.alt = `Sacré-Cœur matching at ${angle} degrees`;
+  angleFrame.alt = isChinese ? `圣心大教堂图像对在 ${angle} 度时的匹配结果` : `Sacré-Cœur matching at ${angle} degrees`;
   document.getElementById('angle-value').textContent = `${angle}°`;
-  slider.setAttribute('aria-valuetext', `${angle} degrees`);
+  slider.setAttribute('aria-valuetext', isChinese ? `${angle} 度` : `${angle} degrees`);
   document.getElementById('download-frame').href = frameUrl(angle);
   updateStats(angle);
   preloadAngle(angle - 10);
@@ -102,7 +106,7 @@ document.getElementById('copy-citation').addEventListener('click', async () => {
   try {
     if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
     await navigator.clipboard.writeText(text);
-    status.textContent = 'BibTeX copied to clipboard.';
+    status.textContent = messages.copied;
   } catch (_) {
     const area = document.createElement('textarea');
     area.value = text;
@@ -112,6 +116,6 @@ document.getElementById('copy-citation').addEventListener('click', async () => {
     area.select();
     const copied = document.execCommand('copy');
     area.remove();
-    status.textContent = copied ? 'BibTeX copied to clipboard.' : 'Please select the citation text above to copy it.';
+    status.textContent = copied ? messages.copied : messages.select;
   }
 });

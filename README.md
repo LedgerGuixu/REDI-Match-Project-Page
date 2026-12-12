@@ -1,12 +1,24 @@
 # REDI-Match · AAAI 2027
 
-This directory is a complete static paper project page, including the PDF, optimized figures, a 1080p H.264 MP4, a VP9 WebM fallback, and all 36 angle-explorer frames.
+- English: https://ledgerguixu.github.io/REDI-Match-Project-Page/
+- 中文：https://ledgerguixu.github.io/REDI-Match-Project-Page/zh/
+- Matching code: https://github.com/YinjiGe/REDI-Match
 
-Serve this directory over HTTP. No build step, npm dependencies, external fonts, or CDN scripts are required. Keep all relative paths intact when hosting under a subdirectory.
+The two language versions share the same section structure, benchmark numbers, ablation results and media. Use the language switch at the top of either page. This repository contains the paper website; the original matching-code repository is managed separately.
 
-The Code link points to the existing repository: https://github.com/YinjiGe/REDI-Match. The original matching-code repository is managed separately; this repository contains only the paper website.
+The main reading path is demo → method → experiments → analysis → citation. Demo protocol, full ablations and feature analysis are expandable. Figures can be opened at full resolution. Body text is 18px on desktop and 16px on mobile; benchmark method names stay left aligned, with a sticky first column on small screens.
 
-Adapted from https://github.com/eliahuhorwitz/Academic-project-page-template at commit d38af1ccae1ce82c3404d2820c4c646afd409f81. Website adaptation: CC BY-SA 4.0. Bulma v0.9.1 is MIT-licensed. Paper, weights and research images retain their original terms.
+## Edit and preview
 
+Edit `COPY` in `scripts/build_pages.py` for English and Chinese wording. Benchmark and ablation values are shared so the translations cannot diverge numerically. Then rebuild both static pages:
 
-GitHub Pages publishing source: `main` branch, `/ (root)`. The `.nojekyll` file serves these assets without a build step.
+```bash
+python scripts/build_pages.py
+python -m http.server 8765
+```
+
+No frontend build, external fonts or CDN scripts are required. MP4 is provided at 1080p with a VP9 WebM fallback. Keep relative paths intact, including when the site is served under a GitHub Pages project subdirectory.
+
+Publishing source: `main` branch, `/ (root)`. `.nojekyll` serves these files without a Jekyll build. Paper results and ablations follow the supplied arXiv v2 paper. The AAAI 2027 acceptance status was provided by the authors. BibTeX cites the available arXiv preprint.
+
+Adapted from https://github.com/eliahuhorwitz/Academic-project-page-template at commit d38af1ccae1ce82c3404d2820c4c646afd409f81. Website adaptation: CC BY-SA 4.0. The retained upstream Bulma file is MIT-licensed; the current pages use the dedicated `redi.css` stylesheet. Paper, weights and research images retain their original terms.
