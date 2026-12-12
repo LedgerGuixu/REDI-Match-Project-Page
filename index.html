@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- Adapted from Academic Project Page Template, commit d38af1c. CC BY-SA 4.0. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REDI-Match · AAAI 2027</title>
+  <meta name="description" content="REDI-Match: Rotation-Equivariant Distillation for Efficient and Robust Dense Matching. Accepted at AAAI 2027. Explore full-rotation matching results.">
+  <meta name="theme-color" content="#f8f8f3">
+  <meta name="citation_title" content="REDI-Match: Rotation-Equivariant Distillation for Efficient and Robust Dense Matching">
+  <meta name="citation_author" content="Ge, Yinji"><meta name="citation_author" content="Zheng, Guixu">
+  <meta name="citation_author" content="Guo, Wulong"><meta name="citation_author" content="Feng, Qian">
+  <meta name="citation_author" content="Wu, Xu"><meta name="citation_author" content="Zhou, Kai">
+  <meta name="citation_author" content="Liu, Xinyuan"><meta name="citation_author" content="Xing, Fei">
+  <meta name="citation_publication_date" content="2026/06/30">
+  <meta name="citation_conference_title" content="AAAI 2027 (accepted)">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.24330">
+  <meta property="og:title" content="REDI-Match · AAAI 2027">
+  <meta property="og:description" content="Foundation-model semantics. Equivariant geometry. Robust dense matching through a full rotation.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://yinjige.github.io/REDI-Match-Project-Page/static/media/rotation_poster.jpg">
+  <meta property="og:url" content="https://yinjige.github.io/REDI-Match-Project-Page/">
+  <link rel="canonical" href="https://yinjige.github.io/REDI-Match-Project-Page/">
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/redi.css">
+  <script src="static/js/redi.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="#" aria-label="REDI-Match home"><img src="static/images/favicon.svg" width="29" height="29" alt="">REDI<span>—</span>Match</a>
+    <nav aria-label="Main navigation"><a href="#demo">Demo</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Cite</a></nav>
+    <a class="nav-code" href="https://github.com/YinjiGe/REDI-Match" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main">
+<section class="hero publication-header">
+  <div class="hero-body has-text-centered">
+    <div class="container hero-container">
+      <div class="venue"><span class="status-dot"></span> Accepted at <strong>AAAI 2027</strong></div>
+      <p class="eyebrow hero-eyebrow">GEOMETRY MEETS FOUNDATION MODELS</p>
+      <h1 class="publication-title">REDI<span class="title-mark">—</span>Match</h1>
+      <p class="paper-title">Rotation-Equivariant Distillation for<br class="desktop-break"> Efficient and Robust Dense Matching</p>
+      <p class="publication-authors">
+        <span>Yinji Ge<sup>1*</sup></span><span>Guixu Zheng<sup>2*</sup></span><span>Wulong Guo<sup>3</sup></span><span>Qian Feng<sup>4</sup></span><br class="desktop-break">
+        <span>Xu Wu<sup>1</sup></span><span>Kai Zhou<sup>1†</sup></span><span>Xinyuan Liu<sup>1†</sup></span><span>Fei Xing<sup>1†</sup></span>
+      </p>
+      <p class="affiliations"><span><sup>1</sup>Tsinghua University</span><span><sup>2</sup>Southern University of Science and Technology</span><br class="desktop-break"><span><sup>3</sup>Beihang University</span><span><sup>4</sup>Zhejiang University</span></p>
+      <p class="author-notes">* Equal contribution &nbsp; · &nbsp; † Corresponding authors</p>
+      <div class="publication-links">
+        <a class="action primary" href="static/pdfs/REDI-Match.pdf" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> Read the paper</a>
+        <a class="action" href="https://github.com/YinjiGe/REDI-Match" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+        <a class="action" href="https://huggingface.co/YinjiGe/REDI-Match" target="_blank" rel="noopener">Weights <span aria-hidden="true">↗</span></a>
+        <a class="action text-action" href="https://arxiv.org/abs/2606.24330" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="demo-section section-shell" id="demo" aria-labelledby="demo-heading">
+  <div class="section-heading demo-heading"><div><p class="eyebrow">SEE IT IN MOTION</p><h2 id="demo-heading">A full turn. A consistent match.</h2></div><span class="small-tag">360° rotation demo</span></div>
+  <div class="video-wrap">
+    <video id="rotation-video" controls autoplay loop muted playsinline preload="metadata" poster="static/media/rotation_poster.jpg" aria-label="REDI-Match matching Sacré-Cœur through a full rotation in ten-degree steps"><source src="static/media/rotation360.mp4" type='video/mp4; codecs="avc1.640028"'><source src="static/media/rotation360.webm" type='video/webm; codecs="vp9"'>Your browser does not support this video. <a href="static/media/rotation360.mp4">Download the MP4.</a></video>
+  </div>
+  <div class="demo-caption"><p>One fixed reference. One rotating target. <strong>36 independent matching runs</strong>, every 10°.</p><a href="static/media/rotation360.mp4" download="REDI-Match-rotation360.mp4">Download video <span aria-hidden="true">↓</span></a></div>
+  <details class="angle-explorer" id="explorer">
+    <summary><span>Explore individual angles</span><span class="summary-hint">Drag to inspect correspondences <span aria-hidden="true">＋</span></span></summary>
+    <div class="explorer-body">
+      <img id="angle-frame" src="static/media/rotation_000.webp" width="1280" height="720" alt="Sacré-Cœur matching at 0 degrees" loading="lazy">
+      <div class="angle-control"><label for="angle-slider">Target rotation <output id="angle-value" for="angle-slider">0°</output></label><input id="angle-slider" type="range" min="0" max="350" step="10" value="0" aria-valuetext="0 degrees"><div class="range-labels"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>350°</span></div></div>
+      <div class="frame-stats" aria-live="polite"><span><strong id="frame-inliers">—</strong> geometric inliers</span><span><strong id="frame-samples">—</strong> valid samples</span><a id="download-frame" href="static/media/rotation_000.webp" download>Save this frame ↓</a></div>
+    </div>
+  </details>
+  <p class="protocol-note">Sacré-Cœur image pair · B is first corrected by 180°, then rotated counterclockwise on an uncropped canvas. Each pair is matched at 576 × 576; padding matches are excluded. Dark lines show a spatially distributed subset of RANSAC inliers. Playback is precomputed; inlier counts indicate geometric consistency, not ground-truth accuracy.</p>
+</section>
+<section class="numbers-band" aria-label="Paper highlights"><div class="section-shell numbers-grid">
+  <div><strong>41<span> FPS</span></strong><p>Real-time dense matching</p></div><div><strong>1.9<span>×</span></strong><p>Faster than RoMa v2</p></div><div><strong>85.4<span> M</span></strong><p>Model parameters</p></div><div><strong>98.57</strong><p>Roto360 AUC @5°</p></div>
+</div><p class="numbers-note">Reported in the paper · 576 × 576 resolution · latency measured on an RTX 4090</p></section>
+<section class="section-shell story-section" id="overview" aria-labelledby="overview-heading">
+  <div class="story-grid"><div><p class="eyebrow">THE IDEA</p><h2 id="overview-heading">Rich semantics.<br> Explicit geometry.</h2><p class="section-intro">Bring foundation-model knowledge into a lightweight, rotation-equivariant encoder.</p></div><div class="prose"><p>Vision foundation models have transformed dense feature matching, yet severe in-plane rotation remains a challenge. Learning rotation robustness through scale and augmentation can be expensive, while strictly equivariant networks often lack rich semantic representations.</p><p><strong>REDI-Match connects these strengths.</strong> Rotation-Equivariant Distillation transfers a frozen foundation model’s semantics into a lightweight C<sub>4</sub>-equivariant encoder. An entropy-driven decoder then resolves the global orientation before refining dense correspondences.</p><p>The matching decoder is trained without in-plane rotation augmentation. Discrete canonicalization handles large rotations; continuous refinement handles the residual.</p></div></div>
+</section>
+<section class="method-section" id="method" aria-labelledby="method-heading"><div class="section-shell">
+  <div class="section-heading"><div><p class="eyebrow">HOW IT WORKS</p><h2 id="method-heading">Distill. Align. Refine.</h2></div><p class="heading-aside">A two-stage framework for<br>rotation-robust dense matching.</p></div>
+  <figure class="paper-figure pipeline"><a href="static/images/pipeline.webp" target="_blank" rel="noopener" aria-label="Open full-size REDI-Match pipeline"><img src="static/images/pipeline.webp" width="1652" height="724" loading="lazy" alt="Stage 1 distills DINOv3 into an equivariant encoder. Stage 2 selects an orientation by entropy, followed by coarse matching and multi-scale refinement."></a><figcaption>Framework overview from the paper. The teacher is used during distillation and is not required at inference.</figcaption></figure>
+  <div class="method-steps"><article><span class="step-number">01</span><h3>Distill semantic knowledge</h3><p>A frozen DINOv3 teacher guides a compact, strictly C<sub>4</sub>-equivariant encoder using a phase-preserving MSE objective.</p></article><article><span class="step-number">02</span><h3>Resolve global rotation</h3><p>Compare four discrete rotation hypotheses. Low matching entropy identifies the canonical orientation before dense estimation.</p></article><article><span class="step-number">03</span><h3>Refine correspondences</h3><p>GP-based coarse matching and multi-scale refiners recover continuous residuals, then map the matches back to the original images.</p></article></div>
+  <div class="analysis-grid"><figure class="paper-figure"><a href="static/images/entropy.webp" target="_blank" rel="noopener"><img src="static/images/entropy.webp" width="1980" height="1224" loading="lazy" alt="Rotation hypotheses are discriminated using the entropy of matching distributions."></a><figcaption><strong>Entropy reveals orientation.</strong> The correct hypothesis gives a sharper, lower-entropy correspondence distribution.</figcaption></figure><div class="analysis-copy"><p class="eyebrow">DISCRETE + CONTINUOUS</p><h3>Remove global ambiguity.<br> Keep local precision.</h3><p>C<sub>4</sub> equivariance gives exact structure for quarter turns. Canonicalization brings large rotations into a bounded residual range, where the dense refiner can recover fine correspondences.</p><p>The 10°-step demo above shows the complete pipeline operating between the four discrete orientations.</p><a class="inline-link" href="static/pdfs/REDI-Match.pdf#page=5" target="_blank" rel="noopener">Read the decoder formulation ↗</a></div></div>
+  <figure class="paper-figure equivariance"><a href="static/images/equivariance.webp" target="_blank" rel="noopener"><img src="static/images/equivariance.webp" width="2301" height="543" loading="lazy" alt="Qualitative analysis of relative equivariance error and patch cosine similarity for rotated encoder features."></a><figcaption><strong>Geometry in the representation.</strong> Feature-space equivariance analysis from the paper.</figcaption></figure>
+</div></section>
+<section class="section-shell results-section" id="results" aria-labelledby="results-heading">
+  <div class="section-heading"><div><p class="eyebrow">EXPERIMENTS</p><h2 id="results-heading">Robustness, without the bulk.</h2></div><p class="heading-aside">Competitive standard matching.<br>Strong full-angle generalization.</p></div>
+  <div class="results-toolbar"><div class="table-tabs" role="tablist" aria-label="Benchmark group"><button id="rotation-tab" role="tab" aria-selected="true" aria-controls="rotation-panel" tabindex="0">Rotation benchmarks</button><button id="standard-tab" role="tab" aria-selected="false" aria-controls="standard-panel" tabindex="-1">Standard & efficiency</button></div><span>Paper-reported results</span></div>
+  <div id="rotation-panel" class="table-panel" role="tabpanel" aria-labelledby="rotation-tab"><p class="table-scroll-hint">Swipe to see all metrics →</p><div class="table-scroll" tabindex="0" aria-label="Rotation benchmark table, scroll horizontally on small screens"><table><thead><tr><th scope="col">Method</th><th scope="col">MegaDepth-C4<small>AUC @5° ↑</small></th><th scope="col">ScanNet-C4<small>AUC @5° ↑</small></th><th scope="col">HPatches-C4<small>AUC @5° ↑</small></th><th scope="col">Roto360<small>AUC @5° ↑</small></th><th scope="col">SatAst<small>AUC @5° ↑</small></th></tr></thead><tbody><tr><th scope="row">RoMa</th><td>25.90</td><td>12.64</td><td>41.24</td><td>50.40</td><td>18.96</td></tr><tr><th scope="row">RoMa v2</th><td>53.45</td><td>29.03</td><td>78.05</td><td>97.65</td><td>24.20</td></tr><tr class="ours"><th scope="row">REDI-Match <span>Ours</span></th><td><strong>59.22</strong></td><td><strong>29.48</strong></td><td><strong>79.59</strong></td><td><strong>98.57</strong></td><td><strong>41.32</strong></td></tr></tbody></table></div><p class="table-note">Selected methods from Table 1 of the supplied v2 paper. All metrics are AUC (%); higher is better. See the paper for the full comparison.</p></div>
+  <div id="standard-panel" class="table-panel" role="tabpanel" aria-labelledby="standard-tab" hidden><p class="table-scroll-hint">Swipe to see all metrics →</p><div class="table-scroll" tabindex="0" aria-label="Standard benchmark table, scroll horizontally on small screens"><table><thead><tr><th scope="col">Method</th><th scope="col">MegaDepth<small>AUC @5° ↑</small></th><th scope="col">ScanNet<small>AUC @5° ↑</small></th><th scope="col">HPatches<small>AUC @3° ↑</small></th><th scope="col">Parameters<small>Millions ↓</small></th><th scope="col">Latency<small>Milliseconds ↓</small></th></tr></thead><tbody><tr><th scope="row">RoMa</th><td>59.56</td><td>30.99</td><td>70.35</td><td>415.66</td><td>78.40</td></tr><tr><th scope="row">RoMa v2</th><td><strong>60.02</strong></td><td><strong>33.27</strong></td><td>70.74</td><td>425.42</td><td>45.73</td></tr><tr class="ours"><th scope="row">REDI-Match <span>Ours</span></th><td>59.75</td><td>30.21</td><td><strong>72.08</strong></td><td><strong>85.40</strong></td><td><strong>24.05</strong></td></tr></tbody></table></div><p class="table-note">Selected methods from Table 3 of the supplied v2 paper. Resolution: 576 × 576. Latency: one NVIDIA RTX 4090. These timings are separate from the precomputed demo.</p></div>
+  <div class="result-detail-grid"><figure class="paper-figure radar"><img src="static/images/radar.webp" width="518" height="426" loading="lazy" alt="Paper radar chart comparing accuracy and efficiency across benchmarks."><figcaption>Accuracy–efficiency comparison from Figure 1.</figcaption></figure><div class="result-takeaway"><span class="result-number">5×</span><h3>Fewer parameters than RoMa v2.</h3><p>Equivariant distillation concentrates semantic knowledge in a compact encoder. The full model has 85.40M parameters and runs in 24.05 ms in the paper’s RTX 4090 setting.</p><a href="static/pdfs/REDI-Match.pdf#page=7" target="_blank" rel="noopener" class="inline-link">Explore the benchmark details ↗</a></div></div>
+</section>
+<section class="qualitative-section" aria-labelledby="qualitative-heading"><div class="section-shell">
+  <div class="section-heading"><div><p class="eyebrow">BEYOND A SINGLE SCENE</p><h2 id="qualitative-heading">Different domains. Shared geometry.</h2></div></div>
+  <figure class="paper-figure"><a href="static/images/qualitative.webp" target="_blank" rel="noopener"><img src="static/images/qualitative.webp" width="1733" height="652" loading="lazy" alt="Paper comparison of sparse and dense matchers under large rotations in outdoor, indoor and remote-sensing scenes."></a><figcaption>Qualitative comparisons from Figure 2. Dense matchers use 10,000 sampled correspondences; orange lines indicate RANSAC inliers.</figcaption></figure>
+  <div class="gallery-grid"><figure><a href="static/images/indoor_scannet.webp" target="_blank" rel="noopener"><img src="static/images/indoor_scannet.webp" width="1400" height="512" loading="lazy" alt="REDI-Match indoor ScanNet correspondences."></a><figcaption><strong>Indoor</strong><span>ScanNet image pair</span></figcaption></figure><figure><a href="static/images/remote_satast.webp" target="_blank" rel="noopener"><img src="static/images/remote_satast.webp" width="1400" height="585" loading="lazy" alt="REDI-Match remote-sensing correspondences."></a><figcaption><strong>Remote sensing</strong><span>SatAst image pair</span></figcaption></figure></div>
+</div></section>
+<section class="section-shell citation-section" id="citation" aria-labelledby="citation-heading"><div class="section-heading"><div><p class="eyebrow">BUILD ON THIS WORK</p><h2 id="citation-heading">Citation</h2></div><button class="copy-button" id="copy-citation" type="button">Copy BibTeX <span aria-hidden="true">⧉</span></button></div><p class="citation-context">Accepted at AAAI 2027. The citation below refers to the available arXiv preprint.</p><pre><code id="bibtex">@article{ge2026redimatch,
+  title   = {REDI-Match: Rotation-Equivariant Distillation for
+             Efficient and Robust Dense Matching},
+  author  = {Ge, Yinji and Zheng, Guixu and Guo, Wulong and
+             Feng, Qian and Wu, Xu and Zhou, Kai and
+             Liu, Xinyuan and Xing, Fei},
+  journal = {arXiv preprint arXiv:2606.24330},
+  year    = {2026}
+}</code></pre><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p></section>
+</main>
+<footer><div class="section-shell footer-inner"><div><a class="brand" href="#">REDI<span>—</span>Match</a><p>Rotation-equivariant geometry. Efficient dense matching.</p></div><p>Adapted from <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>.<br>Website adaptation: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Research assets retain their original terms.</p></div></footer>
+</body>
+</html>
