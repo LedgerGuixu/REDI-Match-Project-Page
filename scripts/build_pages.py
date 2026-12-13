@@ -140,7 +140,7 @@ def build(locale):
     prefix='../' if zh else ''
     url=SITE+('zh/' if zh else '')
     nav=''.join(f'<a href="#{section}">{name}</a>' for section,name in zip(('demo','method','results','citation'),c['nav']))
-    lang_switch=f'''<nav class="language-switch" aria-label="{'切换语言' if zh else 'Language'}"><a href="{'../' if zh else './'}" lang="en" {'aria-current="page"' if not zh else ''}>English</a><a href="{'./' if zh else 'zh/'}" lang="zh-CN" {'aria-current="page"' if zh else ''}>中文</a></nav>'''
+    lang_switch=f'''<nav class="language-switch" aria-label="{'切换语言' if zh else 'Language'}"><a href="{'../?v=tum-restored' if zh else './?v=tum-restored'}" lang="en" {'aria-current="page"' if not zh else ''}>English</a><a href="{'./?v=tum-restored' if zh else 'zh/?v=tum-restored'}" lang="zh-CN" {'aria-current="page"' if zh else ''}>中文</a></nav>'''
     steps=''.join(f'<article><span class="step-number">0{i}</span><h3>{title}</h3><p>{text}</p></article>' for i,(title,text) in enumerate(c['steps'],1))
     affiliations=''.join(f'<span><sup>{i}</sup>{name}</span>' for i,name in enumerate(c['institutions'],1))
     ablation_rows=[]
@@ -156,7 +156,7 @@ def build(locale):
 <meta name="citation_title" content="REDI-Match: Rotation-Equivariant Distillation for Efficient and Robust Dense Matching">
 <meta name="citation_author" content="Ge, Yinji"><meta name="citation_author" content="Zheng, Guixu"><meta name="citation_author" content="Guo, Wulong"><meta name="citation_author" content="Feng, Qian"><meta name="citation_author" content="Wu, Xu"><meta name="citation_author" content="Zhou, Kai"><meta name="citation_author" content="Liu, Xinyuan"><meta name="citation_author" content="Xing, Fei">
 <meta name="citation_publication_date" content="2026/06/30"><meta name="citation_conference_title" content="AAAI 2027 (accepted)"><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.24330">
-<meta property="og:title" content="{c['title']}"><meta property="og:description" content="{c['description']}"><meta property="og:type" content="article"><meta property="og:image" content="{SITE}static/media/real_rotation_poster.jpg"><meta property="og:url" content="{url}">
+<meta property="og:title" content="{c['title']}"><meta property="og:description" content="{c['description']}"><meta property="og:type" content="article"><meta property="og:image" content="{SITE}static/media/tum_matching_a6a2f8b3d2_poster.jpg"><meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{SITE}"><link rel="alternate" hreflang="zh-CN" href="{SITE}zh/"><link rel="alternate" hreflang="x-default" href="{SITE}">
 <link rel="icon" href="{prefix}static/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}static/css/redi.css?v=5"><script src="{prefix}static/js/redi.js?v=5" defer></script>
 </head>
@@ -172,8 +172,8 @@ def build(locale):
 <div class="publication-links"><a class="action primary" href="{prefix}static/pdfs/REDI-Match.pdf" target="_blank" rel="noopener">{c['paper']} ↗</a><a class="action" href="https://github.com/YinjiGe/REDI-Match" target="_blank" rel="noopener" data-code-link>{c['code']} ↗</a><a class="action" href="https://huggingface.co/YinjiGe/REDI-Match" target="_blank" rel="noopener">{c['weights']} ↗</a><a class="action text-action" href="https://arxiv.org/abs/2606.24330" target="_blank" rel="noopener">arXiv ↗</a></div>
 </div></section>
 <section class="section-shell demo-section" id="demo" aria-labelledby="demo-heading"><h2 id="demo-heading">{c['demo_heading']}</h2><p class="section-intro">{c['demo_intro']}</p>
-<div class="video-wrap"><video id="real-video" controls autoplay loop muted playsinline preload="metadata" poster="{prefix}static/media/real_rotation_poster.jpg" aria-label="{c['real_video_alt']}"><source src="{prefix}static/media/real_rotation.mp4" type='video/mp4; codecs="avc1.640028"'><source src="{prefix}static/media/real_rotation.webm" type='video/webm; codecs="vp9"'><a href="{prefix}static/media/real_rotation.mp4">{c['fallback']}</a></video></div>
-<div class="demo-caption"><p>{c['real_playback_note']}</p><a href="{prefix}static/media/real_rotation.mp4" download="REDI-Match-real-camera-rotation.mp4">{c['real_download']}</a></div>
+<div class="video-wrap"><video id="real-video" controls autoplay loop muted playsinline preload="metadata" poster="{prefix}static/media/tum_matching_a6a2f8b3d2_poster.jpg" aria-label="{c['real_video_alt']}"><source src="{prefix}static/media/tum_matching_a6a2f8b3d2.mp4" type='video/mp4; codecs="avc1.640028"'><source src="{prefix}static/media/tum_matching_a6a2f8b3d2.webm" type='video/webm; codecs="vp9"'><a href="{prefix}static/media/tum_matching_a6a2f8b3d2.mp4">{c['fallback']}</a></video></div>
+<div class="demo-caption"><p>{c['real_playback_note']}</p><a href="{prefix}static/media/tum_matching_a6a2f8b3d2.mp4" download="REDI-Match-real-camera-rotation.mp4">{c['real_download']}</a></div>
 <p class="source-credit"><a href="https://webshare.cvg.cit.tum.de/g/rgbd/dataset/" target="_blank" rel="noopener">{c['real_source']}</a></p>
 <details class="protocol"><summary>{c['real_protocol']}</summary><p>{c['real_protocol_text']} <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a></p></details>
 </section>
