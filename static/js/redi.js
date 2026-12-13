@@ -3,6 +3,32 @@ const isChinese = document.documentElement.lang.startsWith('zh');
 const locale = isChinese ? 'zh-CN' : 'en-US';
 const assetBase = document.body.dataset.assetBase;
 const messages = isChinese ? {seeFrame:'见画面',copied:'BibTeX 已复制。',select:'请选中上方引用文本进行复制。'} : {seeFrame:'See frame',copied:'BibTeX copied to clipboard.',select:'Please select the citation text above to copy it.'};
+const realVideo = document.getElementById('real-video');
+let resumeRealWhenVisible = false;
+if (realVideo) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    realVideo.autoplay = false;
+    realVideo.pause();
+  }
+  new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting && !realVideo.paused) {
+        resumeRealWhenVisible = true;
+        realVideo.pause();
+      } else if (entry.isIntersecting && resumeRealWhenVisible) {
+        resumeRealWhenVisible = false;
+        realVideo.play().catch(() => {});
+      }
+    }
+  }, {threshold: .15}).observe(realVideo);
+  document.getElementById('controlled-demo').addEventListener('toggle', event => {
+    if (event.target.open) {
+      resumeRealWhenVisible = false;
+      realVideo.pause();
+    }
+  });
+}
+
 const video = document.getElementById('rotation-video');
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   video.autoplay = false;

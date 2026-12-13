@@ -99,6 +99,32 @@ COPY = {
     citation='引用',copy='复制 BibTeX',citation_note='本工作已被 AAAI 2027 接收。以下引用信息对应当前可获取的 arXiv 预印本。',
     footer='页面模板改编自',license='网页采用 CC BY-SA 4.0；论文、图片等研究素材保留原有使用条款。',
 )}
+for locale in ('en', 'zh'):
+    COPY[locale]['controlled_intro'] = COPY[locale]['demo_intro']
+COPY['en'].update(
+    demo_heading='Matching real camera rotation',
+    demo_intro='Reference A stays fixed at 16.00 s. Target B is the continuous 12.00–21.00 s segment of a real recording, with every frame independently matched.',
+    real_video_alt='REDI-Match fixed-reference correspondences under real camera rotation in TUM RGB-D',
+    real_playback_note='270 independently matched frames · original 30 fps playback · precomputed results',
+    real_download='Download real-footage demo ↓',
+    real_source='Source: TUM RGB-D, freiburg1_rpy · CC BY 4.0 · camera motion from the original recording.',
+    real_protocol='About the real-footage demo',
+    real_protocol_text='The reference frame is selected at 16.00 s and remains fixed throughout. All 270 consecutive target frames from 12.00–21.00 s are matched using the official indoor weights at 576 × 576. Up to 45 fixed reference anchors are displayed after confidence, bidirectional cycle and epipolar checks. No artificial rotation, frame interpolation or endpoint smoothing is applied. Geometric inliers estimate consistency, not ground-truth accuracy. Source frames are 640 × 480; the display canvas is 1920 × 1080. Playback speed does not indicate inference speed. Original dataset: J. Sturm, N. Engelhard, F. Endres, W. Burgard and D. Cremers, IROS 2012. Matching overlays and the presentation were added for this demo.',
+    controlled_heading='Controlled 360° image-pair experiment',
+    controlled_download='Download controlled-rotation demo ↓',
+)
+COPY['zh'].update(
+    demo_heading='真实相机旋转下的匹配',
+    demo_intro='左图 A 固定为第 16.00 秒的参考帧；右图 B 为真实视频第 12.00–21.00 秒的连续画面，每一帧均独立匹配。',
+    real_video_alt='REDI-Match 在 TUM RGB-D 真实相机旋转视频上的固定参考帧匹配结果',
+    real_playback_note='270 帧独立匹配 · 按原始 30 fps 播放 · 结果为预计算',
+    real_download='下载真实视频匹配演示 ↓',
+    real_source='素材：TUM RGB-D，freiburg1_rpy · CC BY 4.0 · 场景运动来自原始拍摄。',
+    real_protocol='真实视频演示的生成方式',
+    real_protocol_text='选用第 16.00 秒的参考帧，并在整段中保持固定。使用正式室内权重、576 × 576 输入，对第 12.00–21.00 秒的 270 个连续目标帧逐帧匹配。经过置信度、双向一致性与极线检验后，每帧最多展示 45 组固定参考位置的对应点。没有人为旋转图像、插帧或平滑匹配端点。几何内点数反映一致性，不等同于有真值的准确率。原始素材为 640 × 480，展示画布为 1920 × 1080；播放速度不代表模型推理速度。原数据集作者为 J. Sturm、N. Engelhard、F. Endres、W. Burgard、D. Cremers（IROS 2012）。本演示添加了匹配连线和展示版式。',
+    controlled_heading='受控的 360° 图像对实验',
+    controlled_download='下载受控旋转演示 ↓',
+)
 assert COPY['en'].keys() == COPY['zh'].keys()
 
 
@@ -144,9 +170,9 @@ def build(locale):
 <meta name="citation_title" content="REDI-Match: Rotation-Equivariant Distillation for Efficient and Robust Dense Matching">
 <meta name="citation_author" content="Ge, Yinji"><meta name="citation_author" content="Zheng, Guixu"><meta name="citation_author" content="Guo, Wulong"><meta name="citation_author" content="Feng, Qian"><meta name="citation_author" content="Wu, Xu"><meta name="citation_author" content="Zhou, Kai"><meta name="citation_author" content="Liu, Xinyuan"><meta name="citation_author" content="Xing, Fei">
 <meta name="citation_publication_date" content="2026/06/30"><meta name="citation_conference_title" content="AAAI 2027 (accepted)"><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.24330">
-<meta property="og:title" content="{c['title']}"><meta property="og:description" content="{c['description']}"><meta property="og:type" content="article"><meta property="og:image" content="{SITE}static/media/rotation_poster.jpg"><meta property="og:url" content="{url}">
+<meta property="og:title" content="{c['title']}"><meta property="og:description" content="{c['description']}"><meta property="og:type" content="article"><meta property="og:image" content="{SITE}static/media/real_rotation_poster.jpg"><meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{SITE}"><link rel="alternate" hreflang="zh-CN" href="{SITE}zh/"><link rel="alternate" hreflang="x-default" href="{SITE}">
-<link rel="icon" href="{prefix}static/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}static/css/redi.css?v=2"><script src="{prefix}static/js/redi.js?v=2" defer></script>
+<link rel="icon" href="{prefix}static/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}static/css/redi.css?v=3"><script src="{prefix}static/js/redi.js?v=3" defer></script>
 </head>
 <body data-asset-base="{prefix}static/">
 <a class="skip-link" href="#main">{c['skip']}</a>
@@ -160,11 +186,16 @@ def build(locale):
 <div class="publication-links"><a class="action primary" href="{prefix}static/pdfs/REDI-Match.pdf" target="_blank" rel="noopener">{c['paper']} ↗</a><a class="action" href="https://github.com/YinjiGe/REDI-Match" target="_blank" rel="noopener" data-code-link>{c['code']} ↗</a><a class="action" href="https://huggingface.co/YinjiGe/REDI-Match" target="_blank" rel="noopener">{c['weights']} ↗</a><a class="action text-action" href="https://arxiv.org/abs/2606.24330" target="_blank" rel="noopener">arXiv ↗</a></div>
 </div></section>
 <section class="section-shell demo-section" id="demo" aria-labelledby="demo-heading"><h2 id="demo-heading">{c['demo_heading']}</h2><p class="section-intro">{c['demo_intro']}</p>
-<div class="video-wrap"><video id="rotation-video" controls autoplay loop muted playsinline preload="metadata" poster="{prefix}static/media/rotation_poster.jpg" aria-label="{c['video_alt']}"><source src="{prefix}static/media/rotation360.mp4" type='video/mp4; codecs="avc1.640028"'><source src="{prefix}static/media/rotation360.webm" type='video/webm; codecs="vp9"'><a href="{prefix}static/media/rotation360.mp4">{c['fallback']}</a></video></div>
-<div class="demo-caption"><p>{c['playback_note']}</p><a href="{prefix}static/media/rotation360.mp4" download="REDI-Match-rotation360.mp4">{c['download']}</a></div>
+<div class="video-wrap"><video id="real-video" controls autoplay loop muted playsinline preload="metadata" poster="{prefix}static/media/real_rotation_poster.jpg" aria-label="{c['real_video_alt']}"><source src="{prefix}static/media/real_rotation.mp4" type='video/mp4; codecs="avc1.640028"'><source src="{prefix}static/media/real_rotation.webm" type='video/webm; codecs="vp9"'><a href="{prefix}static/media/real_rotation.mp4">{c['fallback']}</a></video></div>
+<div class="demo-caption"><p>{c['real_playback_note']}</p><a href="{prefix}static/media/real_rotation.mp4" download="REDI-Match-real-camera-rotation.mp4">{c['real_download']}</a></div>
+<p class="source-credit"><a href="https://webshare.cvg.cit.tum.de/g/rgbd/dataset/" target="_blank" rel="noopener">{c['real_source']}</a></p>
+<details class="protocol"><summary>{c['real_protocol']}</summary><p>{c['real_protocol_text']} <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a></p></details>
+<details class="disclosure controlled-demo" id="controlled-demo"><summary>{c['controlled_heading']}<span aria-hidden="true">＋</span></summary><div class="controlled-body"><p class="section-intro">{c['controlled_intro']}</p>
+<div class="video-wrap"><video id="rotation-video" controls loop muted playsinline preload="none" poster="{prefix}static/media/rotation_poster.jpg" aria-label="{c['video_alt']}"><source src="{prefix}static/media/rotation360.mp4" type='video/mp4; codecs="avc1.640028"'><source src="{prefix}static/media/rotation360.webm" type='video/webm; codecs="vp9"'><a href="{prefix}static/media/rotation360.mp4">{c['fallback']}</a></video></div>
+<div class="demo-caption"><p>{c['playback_note']}</p><a href="{prefix}static/media/rotation360.mp4" download="REDI-Match-rotation360.mp4">{c['controlled_download']}</a></div>
 <details class="disclosure angle-explorer" id="explorer"><summary>{c['explorer']}<span aria-hidden="true">＋</span></summary><div class="explorer-body"><img id="angle-frame" src="{prefix}static/media/rotation_000.webp" width="1280" height="720" alt="{c['frame_alt']}" loading="lazy"><div class="angle-control"><label for="angle-slider">{c['angle']}<output id="angle-value" for="angle-slider">0°</output></label><input id="angle-slider" type="range" min="0" max="350" step="10" value="0" aria-valuetext="0°"><div class="range-labels"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>350°</span></div></div><div class="frame-stats" aria-live="polite"><span><strong id="frame-inliers">—</strong> {c['inliers']}</span><span><strong id="frame-samples">—</strong> {c['samples']}</span><a id="download-frame" href="{prefix}static/media/rotation_000.webp" download>{c['save_frame']}</a></div></div></details>
 <details class="protocol"><summary>{c['protocol']}</summary><p>{c['protocol_text']}</p></details>
-</section>
+</div></details></section>
 <section class="method-section" id="method" aria-labelledby="method-heading"><div class="section-shell"><h2 id="method-heading">{c['method_heading']}</h2><p class="section-intro">{c['method_intro']}</p>
 {figure('pipeline',c['pipeline_alt'],c['pipeline_caption'],c,prefix,1652,724,'pipeline')}
 <div class="method-steps">{steps}</div><p class="training-note">{c['training']}</p>

@@ -1,0 +1,37 @@
+{
+  "source_url": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/freiburg1/rgbd_dataset_freiburg1_rpy-rgb.avi",
+  "source_sha256": "23195e68b589a567101696bd7484dcde41bf58ce25165a326597bc1cf080c789",
+  "license": "CC BY 4.0",
+  "weights_sha256": "380df051d9455705a8c857cbcec0b36757543f67cece83eccb923dfffa637542",
+  "weights_source": "https://huggingface.co/YinjiGe/REDI-Match/resolve/main/indoor.pth",
+  "model_resolution": [
+    576,
+    576
+  ],
+  "reference_time_seconds": 16.0,
+  "source_fps": 30.0,
+  "artificial_rotation": false,
+  "endpoint_smoothing": false,
+  "anchor_filter": {
+    "confidence_min": 0.2,
+    "cycle_error_max_px_at_576": 3.0,
+    "sampson_error_max_px_at_576": 1.5
+  },
+  "note": "All correspondences are recomputed independently for each real target frame. RANSAC inliers estimate geometric consistency, not ground-truth accuracy. Playback is precomputed.",
+  "source_segment_seconds": [
+    12,
+    21
+  ],
+  "matched_frames": 270,
+  "source_resolution": [
+    640,
+    480
+  ],
+  "display_resolution": [
+    1920,
+    1080
+  ],
+  "attribution": "J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers. A Benchmark for the Evaluation of RGB-D SLAM Systems. IROS 2012.",
+  "source_page": "https://webshare.cvg.cit.tum.de/g/rgbd/dataset/",
+  "changes": "Fixed-reference matching overlays and side-by-side presentation added. No synthetic image rotation."
+}

@@ -225,3 +225,10 @@ html[lang="zh-CN"] h1 { letter-spacing: -4px; }
   footer p { font-size: 13px; }
 }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Separate real camera footage from the optional controlled image experiment. */
+.source-credit { margin: 4px 0 12px; font-size: 15px; color: var(--muted); }
+.controlled-demo { margin-top: 21px; background: #f6f8ef; }
+.controlled-body { padding: 20px; border-top: 1px solid var(--line); background: var(--paper); }
+.controlled-body > .section-intro { margin-top: 0; }
+@media(max-width:700px) { .source-credit { font-size: 14px; } .controlled-body { padding: 13px; } }
