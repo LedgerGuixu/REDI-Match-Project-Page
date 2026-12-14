@@ -165,7 +165,7 @@ def build(locale):
 <meta name="citation_publication_date" content="2026/06/30"><meta name="citation_conference_title" content="AAAI 2027 (accepted)"><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.24330">
 <meta property="og:title" content="{c['title']}"><meta property="og:description" content="{c['description']}"><meta property="og:type" content="article"><meta property="og:image" content="{SITE}static/media/tum_matching_a6a2f8b3d2_poster.jpg"><meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{SITE}"><link rel="alternate" hreflang="zh-CN" href="{SITE}zh/"><link rel="alternate" hreflang="x-default" href="{SITE}">
-<link rel="icon" href="{prefix}static/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}static/css/redi.css?v=6"><script src="{prefix}static/js/redi.js?v=6" defer></script>
+<link rel="icon" href="{prefix}static/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}static/css/redi.css?v=7"><script src="{prefix}static/js/redi.js?v=6" defer></script>
 </head>
 <body data-asset-base="{prefix}static/">
 <a class="skip-link" href="#main">{c['skip']}</a>

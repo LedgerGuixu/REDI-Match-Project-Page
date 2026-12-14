@@ -235,7 +235,8 @@ html[lang="zh-CN"] h1 { letter-spacing: -4px; }
 .ablation-table thead tr:nth-child(2) th { font-size: 14px; }
 .ablation-table .ours td { font-weight: 650; }
 @media(max-width:700px) {
-  .ablation-table col:first-child { width: 34% !important; }
+  .ablation-table { min-width: 680px; }
+  .ablation-table col:first-child { width: 150px !important; }
   .ablation-table th:first-child[rowspan], .ablation-table tbody th:first-child { position: sticky; left: 0; z-index: 1; background: white; box-shadow: 1px 0 var(--line); }
   .ablation-table thead th:first-child[rowspan] { background: #f3f5ed; }
   .ablation-table .ours th:first-child { background: #ebf3e3; }
