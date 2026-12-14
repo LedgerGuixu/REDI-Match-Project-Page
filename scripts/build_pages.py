@@ -19,11 +19,18 @@ ROTATION = [('RoMa', ['25.90','12.64','41.24','50.40','18.96']),
             ('REDI-Match', ['59.22','29.48','79.59','98.57','41.32'])]
 STANDARD = [('RoMa', ['59.56','30.99','70.35','415.66','78.40']),
             ('RoMa v2', ['60.02','33.27','70.74','425.42','45.73']),
-            ('REDI-Match', ['59.75','30.21','72.08','85.40','24.05'])]
-ABLATION = [('grid',['14.33','21.44']),('distill',None),('kl',['17.59','57.74']),
-            ('cosine',['13.67','57.91']),('head',['15.73','56.30']),
-            ('augmentation',['40.30','58.91']),('teacher',['38.77','57.49']),
-            ('entropy',['16.42','16.94']),('gp',['28.22','55.60']),('full',['41.32','59.22'])]
+            ('REDI-Match', ['59.75','30.21','72.08','103.04','24.05'])]
+# Updated author-supplied Table 4: SatAst @5, @10; MegaDepth-C4 @5, @10.
+ABLATION = [('grid',['14.33','20.68','21.44','36.07']),
+            ('distill',['15.44','19.73','37.66','51.22']),
+            ('kl',['17.59','21.12','57.74','72.72']),
+            ('cosine',['13.67','17.33','57.91','72.93']),
+            ('head',['15.73','20.81','56.30','71.46']),
+            ('augmentation',['40.30','50.00','58.91','74.00']),
+            ('teacher',['38.77','48.52','57.49','72.90']),
+            ('entropy',['16.42','19.48','16.94','21.52']),
+            ('gp',['28.22','32.50','55.60','71.30']),
+            ('full',['41.32','50.62','59.22','74.27'])]
 COPY = {
 'en': dict(
     lang='en',title='REDI-Match · AAAI 2027',description='Rotation-equivariant distillation for efficient and robust dense matching. Accepted at AAAI 2027.',
@@ -44,14 +51,14 @@ COPY = {
     standard_context='<strong>Standard tests.</strong> Upright image pairs, plus model size and latency. Timing uses one RTX 4090 at 576 × 576; it is separate from the demo playback.',
     method='Method',ours='Ours',parameters='Parameters',latency='Latency',millions='Millions ↓',milliseconds='ms ↓',
     rotation_note='Selected methods from paper Table 1. AUC (%) measures benchmark accuracy; higher is better. All tests use 576 × 576 inputs.',
-    standard_note='Selected methods from paper Table 3. Higher AUC is better; fewer parameters and lower latency are better. REDI-Match is about 1.9× faster and 5× smaller than RoMa v2.',
+    standard_note='Selected methods from the standard benchmarks, with the parameter count updated by the authors. REDI-Match is about 1.9× faster than RoMa v2 with about 24% as many parameters.',
     swipe='Swipe to see all columns →',full_comparison='Full benchmark comparison ↗',
     qualitative_heading='Across outdoor, indoor and remote-sensing scenes',qualitative_alt='Figure 2 comparing methods under severe rotations in outdoor, indoor and remote-sensing scenes',
     qualitative_caption='Paper Figure 2. Orange lines indicate RANSAC inliers. Dense matchers use 10,000 sampled correspondences; sparse methods use detected keypoints.',
     analysis_heading='What makes it work?',analysis_intro='On MegaDepth-C₄, removing entropy-driven alignment reduces AUC @5° from <strong>59.22 to 16.94</strong>. The ablations also test encoder geometry, distillation and the matching backend.',
-    analysis_details='Ablations and feature analysis',ablation_heading='Ablation results',variant='Variant',gradient='Gradient explosion',
-    variants={'grid':'Without grid-alignment constraint','distill':'Without distillation','kl':'MSE → KL loss','cosine':'MSE → cosine loss','head':'MLP → equivariant projection head','augmentation':'Rotated → upright-only distillation','teacher':'DINOv3-L → DINOv2-L teacher','entropy':'Without entropy rotation module','gp':'GP → cross-attention','full':'REDI-Match (full)'},
-    ablation_note='Paper Table 4, AUC @5° (%). The complete table, including @10°, is in the paper.',
+    analysis_details='Ablations and feature analysis',ablation_heading='Ablation results',variant='Variant',
+    variants={'grid':'Without grid-alignment constraint','distill':'Without distillation','kl':'MSE → KL loss','cosine':'MSE → cosine loss','head':'Linear → equivariant projection head','augmentation':'Rotated → upright-only distillation','teacher':'DINOv3-L → DINOv2-L teacher','entropy':'Without entropy rotation module','gp':'GP → cross-attention','full':'REDI-Match (full)'},
+    ablation_note='Updated author-supplied Table 4. AUC (%) at 5° and 10°; higher is better.',
     entropy_heading='Why entropy can identify orientation',entropy_alt='Four rotation hypotheses and their entropy maps',entropy_caption='The correct rotation gives the lowest matching entropy. Canonicalization removes large orientation differences before continuous refinement.',
     equivariance_heading='Why encoder geometry matters',equivariance_alt='Relative equivariance error and patch cosine similarity under discrete rotations',equivariance_caption='Lower relative equivariance error (REE) and higher patch cosine similarity (PCS) indicate more consistent features under quarter turns. The distilled encoder preserves this geometric structure.',
     limitation='<strong>Scope:</strong> exact equivariance is to C₄ quarter turns; intermediate angles are handled by refinement. Extremely low texture and strong 3D viewpoint changes remain challenging.',
@@ -77,14 +84,14 @@ COPY = {
     standard_context='<strong>标准测试：</strong>比较正立图像对的精度，以及模型大小和延迟。计时采用单张 RTX 4090、576 × 576 输入，与上方视频播放速度无关。',
     method='方法',ours='本文',parameters='参数量',latency='推理延迟',millions='百万 ↓',milliseconds='毫秒 ↓',
     rotation_note='节选自论文表 1。AUC（%）衡量基准测试精度，数值越高越好。所有测试均采用 576 × 576 输入。',
-    standard_note='节选自论文表 3。AUC 越高越好，参数量与延迟越低越好。相较 RoMa v2，REDI-Match 约快 1.9 倍，参数量约为其 1/5。',
+    standard_note='标准基准的部分对比，参数量按作者最新数据更新。相较 RoMa v2，REDI-Match 约快 1.9 倍，参数量约为其 24%。',
     swipe='横向滑动查看全部指标 →',full_comparison='查看完整基准对比 ↗',
     qualitative_heading='室外、室内与遥感场景的定性结果',qualitative_alt='论文图 2：不同方法在室外、室内和遥感场景的大角度旋转下的匹配对比',
     qualitative_caption='论文图 2。橙色连线表示 RANSAC 内点。稠密匹配方法采样 10,000 对点；稀疏方法使用检测到的关键点。',
     analysis_heading='哪些设计起到了作用',analysis_intro='在 MegaDepth-C₄ 上，移除熵驱动旋转对齐模块后，AUC @5° 从 <strong>59.22 降至 16.94</strong>。消融实验还分别检验了编码器几何约束、蒸馏策略与匹配后端。',
-    analysis_details='查看消融结果与特征分析',ablation_heading='消融实验',variant='实验变体',gradient='梯度爆炸',
-    variants={'grid':'移除网格对齐约束','distill':'不使用蒸馏','kl':'MSE 损失 → KL 损失','cosine':'MSE 损失 → 余弦损失','head':'MLP → 等变投影头','augmentation':'旋转增强 → 仅正立图像蒸馏','teacher':'DINOv3-L → DINOv2-L 教师','entropy':'移除熵驱动旋转模块','gp':'GP → 交叉注意力','full':'REDI-Match（完整模型）'},
-    ablation_note='论文表 4，指标为 AUC @5°（%）。包含 @10° 的完整结果见论文。',
+    analysis_details='查看消融结果与特征分析',ablation_heading='消融实验',variant='实验变体',
+    variants={'grid':'移除网格对齐约束','distill':'不使用蒸馏','kl':'MSE 损失 → KL 损失','cosine':'MSE 损失 → 余弦损失','head':'线性投影 → 等变投影头','augmentation':'旋转增强 → 仅正立图像蒸馏','teacher':'DINOv3-L → DINOv2-L 教师','entropy':'移除熵驱动旋转模块','gp':'GP → 交叉注意力','full':'REDI-Match（完整模型）'},
+    ablation_note='作者更新的表 4，展示 AUC @5° 与 @10°（%），数值越高越好。',
     entropy_heading='为什么能用熵判断方向',entropy_alt='四种旋转假设及其对应的匹配熵分布',entropy_caption='正确方向对应最低匹配熵。先将特征对齐至规范方向，消除大角度歧义，再细化连续角度残差。',
     equivariance_heading='为什么需要编码器的几何约束',equivariance_alt='离散旋转下的相对等变误差与图块余弦相似度对比',equivariance_caption='相对等变误差（REE）越低、图块余弦相似度（PCS）越高，表示特征在 90° 整数倍旋转下越一致。蒸馏后的等变编码器保留了这一几何结构。',
     limitation='<strong>适用范围：</strong>严格等变性针对 C₄，即 90° 整数倍旋转；中间角度由细化模块处理。极低纹理和强烈三维视角变化仍有挑战。',
@@ -140,12 +147,12 @@ def build(locale):
     prefix='../' if zh else ''
     url=SITE+('zh/' if zh else '')
     nav=''.join(f'<a href="#{section}">{name}</a>' for section,name in zip(('demo','method','results','citation'),c['nav']))
-    lang_switch=f'''<nav class="language-switch" aria-label="{'切换语言' if zh else 'Language'}"><a href="{'../?v=tum-restored' if zh else './?v=tum-restored'}" lang="en" {'aria-current="page"' if not zh else ''}>English</a><a href="{'./?v=tum-restored' if zh else 'zh/?v=tum-restored'}" lang="zh-CN" {'aria-current="page"' if zh else ''}>中文</a></nav>'''
+    lang_switch=f'''<nav class="language-switch" aria-label="{'切换语言' if zh else 'Language'}"><a href="{'../?v=results-20261214' if zh else './?v=results-20261214'}" lang="en" {'aria-current="page"' if not zh else ''}>English</a><a href="{'./?v=results-20261214' if zh else 'zh/?v=results-20261214'}" lang="zh-CN" {'aria-current="page"' if zh else ''}>中文</a></nav>'''
     steps=''.join(f'<article><span class="step-number">0{i}</span><h3>{title}</h3><p>{text}</p></article>' for i,(title,text) in enumerate(c['steps'],1))
     affiliations=''.join(f'<span><sup>{i}</sup>{name}</span>' for i,name in enumerate(c['institutions'],1))
     ablation_rows=[]
     for key,values in ABLATION:
-        cells=''.join(f'<td>{v}</td>' for v in values) if values else f'<td colspan="2">{c["gradient"]}</td>'
+        cells=''.join(f'<td>{v}</td>' for v in values)
         ablation_rows.append(f'<tr{" class=ours" if key=="full" else ""}><th scope="row">{c["variants"][key]}</th>{cells}</tr>')
     html=f'''<!DOCTYPE html>
 <!-- Adapted from Academic Project Page Template. CC BY-SA 4.0. -->
@@ -158,7 +165,7 @@ def build(locale):
 <meta name="citation_publication_date" content="2026/06/30"><meta name="citation_conference_title" content="AAAI 2027 (accepted)"><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.24330">
 <meta property="og:title" content="{c['title']}"><meta property="og:description" content="{c['description']}"><meta property="og:type" content="article"><meta property="og:image" content="{SITE}static/media/tum_matching_a6a2f8b3d2_poster.jpg"><meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{SITE}"><link rel="alternate" hreflang="zh-CN" href="{SITE}zh/"><link rel="alternate" hreflang="x-default" href="{SITE}">
-<link rel="icon" href="{prefix}static/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}static/css/redi.css?v=5"><script src="{prefix}static/js/redi.js?v=5" defer></script>
+<link rel="icon" href="{prefix}static/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}static/css/redi.css?v=6"><script src="{prefix}static/js/redi.js?v=6" defer></script>
 </head>
 <body data-asset-base="{prefix}static/">
 <a class="skip-link" href="#main">{c['skip']}</a>
@@ -189,7 +196,7 @@ def build(locale):
 <div class="qualitative"><h3>{c['qualitative_heading']}</h3>{figure('qualitative',c['qualitative_alt'],c['qualitative_caption'],c,prefix,1733,652)}</div>
 </section>
 <section class="analysis-section" id="analysis" aria-labelledby="analysis-heading"><div class="section-shell"><h2 id="analysis-heading">{c['analysis_heading']}</h2><p class="section-intro">{c['analysis_intro']}</p>
-<details class="disclosure research-details" id="research-details"><summary>{c['analysis_details']}<span aria-hidden="true">＋</span></summary><div class="research-body"><h3>{c['ablation_heading']}</h3><div class="table-scroll"><table class="ablation-table"><colgroup><col style="width:52%"><col span="2"></colgroup><thead><tr><th scope="col">{c['variant']}</th><th scope="col">SatAst<small>AUC @5° ↑</small></th><th scope="col">MegaDepth-C4<small>AUC @5° ↑</small></th></tr></thead><tbody>{''.join(ablation_rows)}</tbody></table></div><p class="table-note">{c['ablation_note']}</p>
+<details class="disclosure research-details" id="research-details"><summary>{c['analysis_details']}<span aria-hidden="true">＋</span></summary><div class="research-body"><h3>{c['ablation_heading']}</h3><div class="table-scroll"><table class="ablation-table"><colgroup><col style="width:42%"><col span="4"></colgroup><thead><tr><th scope="col" rowspan="2">{c['variant']}</th><th scope="colgroup" colspan="2">SatAst</th><th scope="colgroup" colspan="2">MegaDepth-C4</th></tr><tr><th scope="col">AUC @5° ↑</th><th scope="col">AUC @10° ↑</th><th scope="col">AUC @5° ↑</th><th scope="col">AUC @10° ↑</th></tr></thead><tbody>{''.join(ablation_rows)}</tbody></table></div><p class="table-note">{c['ablation_note']}</p>
 <h3>{c['entropy_heading']}</h3>{figure('entropy',c['entropy_alt'],c['entropy_caption'],c,prefix,1980,1224,'entropy-figure')}
 <h3>{c['equivariance_heading']}</h3>{figure('equivariance',c['equivariance_alt'],c['equivariance_caption'],c,prefix,2301,543)}
 </div></details><p class="scope-note">{c['limitation']}</p>

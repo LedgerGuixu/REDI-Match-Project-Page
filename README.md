@@ -27,3 +27,6 @@ Adapted from https://github.com/eliahuhorwitz/Academic-project-page-template at 
 
 
 The current video uses TUM RGB-D data under CC BY 4.0. Attribution: J. Sturm, N. Engelhard, F. Endres, W. Burgard and D. Cremers, IROS 2012. Original recording: https://webshare.cvg.cit.tum.de/g/rgbd/dataset/ . Matching overlays and side-by-side presentation were added. Source resolution is 640 × 480; display canvas is 1920 × 1080. Provenance and per-frame statistics are in `static/media/real_rotation_info.json` and `real_rotation_metrics.json`.
+
+
+Author updates (2026-12-14): REDI-Match has 103.04M parameters. The no-distillation ablation is SatAst 15.44/19.73 and MegaDepth-C4 37.66/51.22 at 5°/10°. The full updated Table 4 is displayed in both languages; these author-supplied corrections supersede the older preprint values.
